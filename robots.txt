@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ma7mo7ud54-afk.github.io/storexia/sitemap.xml
