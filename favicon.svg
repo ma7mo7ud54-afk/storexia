@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="STOREXIA">
+  <title>STOREXIA</title>
+  <defs>
+    <linearGradient id="bag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="0.55" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#14b8a6"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#07111f"/>
+  <path d="M23 22v-3a9 9 0 0 1 18 0v3" fill="none" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round"/>
+  <path d="M14 21h36l-3.2 31a5 5 0 0 1-5 4.5H22.2a5 5 0 0 1-5-4.5L14 21Z" fill="url(#bag)"/>
+  <path d="M40.5 31.5c-1.5-2.6-4.2-3.8-7.4-3.8-4.4 0-7.6 2.3-7.6 5.7 0 7.3 15.4 4.1 15.4 10.6 0 3.7-3.6 6-8.4 6-4 0-7.3-1.7-9-4.7" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+</svg>
