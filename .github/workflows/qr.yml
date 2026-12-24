@@ -1,0 +1,20 @@
+name: qr
+on:
+  push:
+    paths: ['.github/workflows/qr.yml']
+permissions:
+  contents: write
+jobs:
+  qr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL 'https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=20&data=https%3A%2F%2Fstorexia.site%2F' -o qr-storexia.png
+          file qr-storexia.png | grep -i PNG
+          rm .github/workflows/qr.yml
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add qr-storexia.png .github/workflows/qr.yml
+          git commit -m 'Add QR code for storexia.site'
+          git push
