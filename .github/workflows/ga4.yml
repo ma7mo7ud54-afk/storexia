@@ -1,0 +1,36 @@
+name: ga4
+on:
+  push:
+    paths: ['.github/workflows/ga4.yml']
+permissions:
+  contents: write
+jobs:
+  ga4:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,pathlib
+          ID='G-01QB6NMWK9'
+          snip=f"<!-- Google tag (gtag.js) --><script async src=\"https://www.googletagmanager.com/gtag/js?id={ID}\"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{ID}');</script>"
+          for f in ['index.html','demo/index.html','offers/index.html','blog/index.html']:
+              p=pathlib.Path(f); s=p.read_text(encoding='utf-8')
+              if ID not in s:
+                  s2=re.sub(r'(<head[^>]*>)',r'\1'+snip,s,count=1,flags=re.I)
+                  assert s2!=s,f
+                  s=s2
+              if f=='index.html':
+                  s=s.replace('https://ma7mo7ud54-afk.github.io/storexia/','https://storexia.site/')
+                  if 'href="/demo/"' not in s:
+                      links='<nav aria-label="روابط STOREXIA" style="text-align:center;padding:16px"><a href="/demo/">أمثلة المتاجر</a> · <a href="/offers/">العروض والأسعار</a> · <a href="/blog/">المدونة</a> · <a href="https://tasweeq.storexia.site/">التسويق</a> · <a href="mailto:info@storexia.site">info@storexia.site</a></nav>'
+                      s=s.replace('</footer>',links+'</footer>',1) if '</footer>' in s else s.replace('</body>',links+'</body>',1)
+              assert ID in s
+              p.write_text(s,encoding='utf-8')
+          PY
+          rm .github/workflows/ga4.yml
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m 'Install GA4 G-01QB6NMWK9 and fix canonical'
+          git push
